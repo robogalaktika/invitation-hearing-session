@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Robogalaktika Vol 1 — Hearing Session</title>
+<link rel="icon" href="data:,">
+<meta property="og:title" content="Ada panggilan video dari Profesor 📞">
+<meta property="og:description" content="ROBOGALAKTIKA VOL 1 — HEARING SESSION. Angkat panggilannya, ya!">
+<meta name="description" content="Undangan Robogalaktika Vol 1 — Hearing Session. Jumat, 11 Desember 2026, 18.15 WIB, Tu7uhari Coffee, Grand Wijaya.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://robogalaktika.github.io/invitation-hearing-session/">
+<meta property="og:image" content="https://robogalaktika.github.io/invitation-hearing-session/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<style>
+:root{--cy:#31e7f7;--pk:#ff3da5;--yl:#ffc23d;--gr:#7cfc9a;--u:4px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#000;color:#fff;overflow:hidden;overscroll-behavior:none;
+  font-family:ui-monospace,"SF Mono","Roboto Mono",Menlo,Consolas,"Courier New",monospace;font-weight:700;-webkit-user-select:none;user-select:none}
+#film{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#000}
+#view{position:relative;overflow:hidden;background:#000}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated;image-rendering:crisp-edges}
+.ov{position:absolute;pointer-events:none}
+#callbar{left:0;right:0;top:0;padding:calc(var(--u)*3) calc(var(--u)*4) calc(var(--u)*6);background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,0));display:none;font-size:calc(var(--u)*3.3);letter-spacing:.06em;line-height:1.35}
+#callbar .nm{font-size:calc(var(--u)*4.6);color:#fff}
+#callbar .st{color:var(--gr)}
+#callbar .dot{display:inline-block;width:calc(var(--u)*2.2);height:calc(var(--u)*2.2);border-radius:50%;background:#ff3b3b;margin-right:calc(var(--u)*1.5);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+#callbtns{left:0;right:0;bottom:calc(var(--u)*4);display:none;justify-content:center;gap:calc(var(--u)*8)}
+#callbtns i{width:calc(var(--u)*11);height:calc(var(--u)*11);border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:calc(var(--u)*5)}
+#callbtns i.end{background:#e53935}
+#sub{left:calc(var(--u)*4);right:calc(var(--u)*4);bottom:calc(var(--u)*19);text-align:center;font-size:calc(var(--u)*4.4);line-height:1.35;letter-spacing:.02em;text-shadow:0 0 calc(var(--u)*1) #000,0 calc(var(--u)*.5) 0 #000}
+#sub span{background:rgba(0,0,0,.55);padding:calc(var(--u)*.6) calc(var(--u)*1.8);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#sub b{display:block;font-size:calc(var(--u)*3.1);letter-spacing:.14em;margin-bottom:calc(var(--u)*1)}
+#info{left:calc(var(--u)*5);right:calc(var(--u)*5);bottom:calc(var(--u)*18);display:none;flex-direction:column;gap:calc(var(--u)*1.4);padding:calc(var(--u)*3.4) calc(var(--u)*3.6);background:rgba(10,12,30,.88);border:calc(var(--u)*.8) solid var(--yl);text-align:center;animation:pop .35s steps(4)}
+#info .k{font-size:calc(var(--u)*3);letter-spacing:.16em;color:var(--pk)}
+#info .t{font-size:calc(var(--u)*3.6);letter-spacing:.04em;color:#fff;line-height:1.3}
+#info .w{font-size:calc(var(--u)*5.4);line-height:1.2;color:var(--yl)}
+#info .v{font-size:calc(var(--u)*5);line-height:1.2;color:var(--cy)}
+#info .a{font-size:calc(var(--u)*3.4);color:#dfe4ff;font-weight:400}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+#big{left:0;right:0;top:16%;text-align:center;font-size:calc(var(--u)*11);line-height:1;color:var(--yl);text-shadow:calc(var(--u)*.8) calc(var(--u)*.8) 0 var(--pk),calc(var(--u)*1.6) calc(var(--u)*1.6) 0 #000;display:none;animation:pop .3s steps(3)}
+#mid{left:0;right:0;top:44%;text-align:center;font-size:calc(var(--u)*4.4);letter-spacing:.1em;color:var(--gr);display:none}
+#skip{position:absolute;right:calc(var(--u)*3);top:calc(var(--u)*3);font:inherit;font-size:calc(var(--u)*3.2);letter-spacing:.08em;color:#fff;background:rgba(0,0,0,.45);border:calc(var(--u)*.5) solid rgba(255,255,255,.5);padding:calc(var(--u)*1.4) calc(var(--u)*2.4);display:none;cursor:pointer;z-index:3}
+.screen{position:fixed;inset:0;z-index:10}
+.hidden{display:none!important}
+/* panggilan masuk */
+#ring{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12vh 24px 10vh;background:radial-gradient(circle at 50% 30%,#23305e 0,#0b0d1c 70%);text-align:center}
+#ring .who{display:flex;flex-direction:column;align-items:center;gap:14px}
+#ring .kick{font-size:12px;letter-spacing:.22em;color:var(--yl)}
+#avatarWrap{position:relative;width:132px;height:132px;margin:8px 0 6px}
+#avatarWrap:before,#avatarWrap:after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--gr);animation:ripple 1.8s ease-out infinite}
+#avatarWrap:after{animation-delay:.9s}
+@keyframes ripple{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+#avatar{position:relative;width:132px;height:132px;border-radius:50%;background:#16324a;image-rendering:pixelated;display:block;border:3px solid #fff}
+#ring .name{font-size:30px;letter-spacing:.06em}
+#ring .sub{font-size:14px;color:#aeb6e8;font-weight:400;letter-spacing:.04em}
+#ring .hint{font-size:12px;color:#8f96c4;font-weight:400;min-height:16px}
+#ring .btns{display:flex;gap:64px;align-items:flex-start}
+.rb{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:12px;letter-spacing:.08em;color:#fff;background:none;border:0;font-family:inherit;font-weight:700;cursor:pointer;padding:0}
+.rb i{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:30px}
+#decline i{background:#e53935}
+#answer i{background:#2ecc55;animation:wob 1.1s ease-in-out infinite}
+#answer[disabled]{opacity:.45}#answer[disabled] i{animation:none}
+@keyframes wob{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-14deg)}80%{transform:rotate(14deg)}90%{transform:rotate(-8deg)}}
+.shake{animation:shk .4s}
+@keyframes shk{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+#err{color:var(--pk);font-size:12px;font-weight:400;max-width:300px}
+/* flyer */
+#flyer{overflow-y:auto;-webkit-overflow-scrolling:touch;background:#0b0d1c;animation:rise .6s ease-out}
+@keyframes rise{0%{transform:translateY(100%)}100%{transform:translateY(0)}}
+#flyer .in{max-width:460px;margin:0 auto;padding:0 0 28px}
+#flyer img{display:block;width:100%;height:auto}
+.stack{display:flex;flex-direction:column;gap:10px;padding:18px 16px 6px}
+.btn{display:block;width:100%;font:inherit;font-size:15px;letter-spacing:.08em;text-align:center;text-decoration:none;color:#14162b;background:var(--yl);border:0;border-bottom:4px solid #b88f12;padding:14px 10px;cursor:pointer}
+.btn.alt{background:var(--cy);border-bottom-color:#1c8f9c}
+.btn.pk{background:var(--pk);border-bottom-color:#b0306a;color:#fff}
+.btn.ghost{background:transparent;color:#fff;border:2px solid #2c3260;padding:12px}
+.credit{font-size:10px;line-height:1.6;color:#8f96c4;font-weight:400;letter-spacing:.04em;text-align:center;padding:10px 16px 0}
+#dbg{position:fixed;left:4px;bottom:4px;z-index:20;font-size:11px;background:rgba(0,0,0,.7);padding:2px 5px;color:var(--gr);display:none}
+</style>
+</head>
+<body>
+<div id="film">
+  <div id="view">
+    <canvas id="cv"></canvas>
+    <div id="callbar" class="ov"><div class="nm"><span class="dot"></span>PROFESOR</div><div>MARKAS ROBO GALAKTIKA · <span class="st" id="timer">00:00</span></div></div>
+    <div id="info" class="ov"></div>
+    <div id="sub" class="ov"></div>
+    <div id="big" class="ov">JANGAN<br>TELAT!</div>
+    <div id="mid" class="ov"></div>
+    <div id="callbtns" class="ov"><i>🎙</i><i class="end">✆</i><i>📷</i></div>
+    <button id="skip">LEWATI ›</button>
+  </div>
+</div>
+
+<div id="ring" class="screen">
+  <div class="who">
+    <div class="kick" id="rKick">SRM PRESENTS</div>
+    <div id="avatarWrap"><canvas id="avatar" width="26" height="26"></canvas></div>
+    <div class="name">PROFESOR</div>
+    <div class="sub">Panggilan video masuk…</div>
+  </div>
+  <div class="who">
+    <div class="hint" id="hint">🔊 Nyalakan suara HP kamu, lalu angkat.</div>
+    <div class="btns">
+      <button class="rb" id="decline"><i>✆</i>TOLAK</button>
+      <button class="rb" id="answer" disabled><i>✆</i><span id="ansTxt">MENGHUBUNGKAN…</span></button>
+    </div>
+    <div id="err"></div>
+  </div>
+</div>
+
+<div id="flyer" class="screen hidden">
+  <div class="in">
+    <img id="flyerImg" alt="Undangan Robogalaktika Vol 1 — Hearing Session">
+    <div class="stack">
+      <a class="btn" id="bCal" target="_blank" rel="noopener">SIMPAN KE KALENDER</a>
+      <a class="btn alt" id="bMap" target="_blank" rel="noopener">LIHAT LOKASI</a>
+      <a class="btn pk" id="bWa" target="_blank" rel="noopener">AJAK TEMAN DI WA</a>
+      <button class="btn ghost" id="bAgain">TONTON LAGI</button>
+    </div>
+    <div class="credit" id="credit"></div>
+  </div>
+</div>
+<div id="dbg"></div>
+
+<!--EMBED-->
+<script>
+"use strict";
+/* ================= YANG BOLEH DIUBAH ================= */
+const CONFIG = {
+  audioFile: "sandiwara.mp3",
+  flyerFile: "flyer.jpg",
+  eventTitle: "ROBOGALAKTIKA VOL 1 — HEARING SESSION",
+  presenter: "SRM PRESENTS",
+  whenText: "Jumat, 11 Desember 2026 · 18.15 WIB",
+  whenBig: "JUMAT, 11 DESEMBER 2026<br>18.15 WIB",
+  venue: "Tu7uhari Coffee",
+  address: "Grand Wijaya, Jakarta Selatan",
+  mapsQuery: "Tujuhari Coffee Grand Wijaya Jakarta Selatan",
+  calStartUTC: "20261211T111500Z",   // 18.15 WIB
+  calEndUTC: "20261211T140000Z",     // 21.00 WIB (perkiraan)
+  shareUrl: "https://robogalaktika.github.io/invitation-hearing-session/",
+  subtitles: true,                   // teks dialog di bawah layar
+  mouth: true,                       // mulut Profesor bergerak saat ia bicara
+  credits: "SRM presents · ROBO GALAKTIKA<br>Diki Satya · Harlan Boer · Unggul Kardjono"
+};
+/* Potongan adegan: [detik mulai, jenis, pilihan]. Detik mengikuti sandiwara.mp3. */
+const SHOTS = [
+  [0.0,  "connect"],
+  [2.6,  "prof",  { mood: "panic" }],
+  [7.2,  "chase", { shot: "wide" }],
+  [11.2, "chase", { shot: "monster" }],
+  [14.4, "prof",  { mood: "urgent", info: "when", infoAt: 15.7 }],
+  [21.0, "chase", { shot: "diksat" }],
+  [23.55,"prof",  { mood: "urgent", info: "where", infoAt: 24.9 }],
+  [27.4, "chase", { shot: "ship" }],
+  [30.45,"chase", { shot: "unggul" }],
+  [32.1, "roar"],
+  [33.45,"shy"],
+  [37.1, "lho"],
+  [38.8, "prof",  { mood: "warm" }],
+  [45.0, "prof",  { mood: "warm", info: "all", infoAt: 45.0 }],
+  [53.25,"launch"],
+  [54.8, "hangup"]
+];
+/* Teks dialog: [mulai, selesai, siapa, kalimat] */
+const SUBS = [
+  [2.7, 6.95, "PROFESOR", "Halo, halo! Markas memanggil Robo Galaktika! Kalian di mana?"],
+  [8.3, 11.15, "HARLAN", "Lagi lari, Prof! Ada monster!"],
+  [14.45, 15.5, "PROFESOR", "Lari yang cepat!"],
+  [15.75, 21.0, "PROFESOR", "Hearing session Volume Satu kalian hari Jumat, 11 Desember, jam 18.15!"],
+  [21.15, 23.5, "DIKSAT", "Tempatnya di mana, Prof?!"],
+  [23.6, 27.35, "PROFESOR", "Tu7uhari Coffee! Di Grand Wijaya, Jakarta Selatan!"],
+  [30.5, 32.25, "UNGGUL", "Prof, monsternya makin dekat!"],
+  [33.5, 37.0, "MONSTER", "Aku… cuma mau ikut dengerin."],
+  [37.15, 37.9, "HARLAN", "Lho?"],
+  [39.0, 44.7, "PROFESOR", "Nah, kamu yang lagi nonton ini. Monster saja mau datang. Masa kamu tidak?"],
+  [45.0, 53.05, "PROFESOR", "Jumat, 11 Desember, jam 18.15, di Tu7uhari Coffee, Grand Wijaya."],
+  [53.35, 54.6, "SEMUA", "Jangan telat!"]
+];
+/* ===================================================== */
+
+const $ = id => document.getElementById(id);
+const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
+const lerp = (a, b, t) => a + (b - a) * t;
+const hash = n => { const s = Math.sin(n * 127.1 + 3.7) * 43758.5453; return s - Math.floor(s); };
+const mk = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; };
+const pen = q => (x, y, w, h, c) => { q.fillStyle = c; q.fillRect(x, y, w, h); };
+const CACHE = new Map(); const cached = (k, fn) => { if (!CACHE.has(k)) CACHE.set(k, fn()); return CACHE.get(k); };
+function flipped(c){ const f = mk(c.width, c.height), q = f.getContext("2d"); q.translate(c.width, 0); q.scale(-1, 1); q.drawImage(c, 0, 0); return f; }
+const mixA = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
+const rgb = a => "rgb(" + (a[0] | 0) + "," + (a[1] | 0) + "," + (a[2] | 0) + ")";
+
+/* ---------- kanvas ---------- */
+const cv = $("cv"); let G = cv.getContext("2d"), W = 120, H = 240;
+const R = (x, y, w, h, c) => { G.fillStyle = c; G.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+function fit(){
+  const vw = window.innerWidth, vh = window.innerHeight;
+  W = Math.round(clamp(H * vw / vh, 108, 180));
+  const s = Math.min(vw / W, vh / H), view = $("view");
+  view.style.width = Math.round(W * s) + "px"; view.style.height = Math.round(H * s) + "px";
+  view.style.setProperty("--u", (W * s / 100) + "px");
+  cv.width = W; cv.height = H; G = cv.getContext("2d"); G.imageSmoothingEnabled = false;
+}
+window.addEventListener("resize", () => { fit(); if (!running) draw(T); });
+
+/* ---------- tokoh: sprite tim dari game MUM ---------- */
+const PILOTS = {
+  diksat:{color:'#31e7f7',dark:'#137d88',skin:'#b8805a',hair:'#1c1820',glass:'#7a5a34'},
+  harlan:{color:'#ff3da5',dark:'#8f1d5a',skin:'#c8986a',hair:'#141018',glass:'#2a2a33'},
+  unggul:{color:'#ffc23d',dark:'#8f6512',skin:'#c99a73',hair:'#6b6d76',glass:'#1a1210'} };
+const ORDER = ['diksat','harlan','unggul'];
+function drawBand(id,pose){
+  return cached('band|'+id+'|'+pose,()=>{ const c=mk(44,44), q=c.getContext('2d'), P=pen(q), b=PILOTS[id];
+    let bl=[13,33], fl=[17,33]; if(pose==='walk1'){ bl=[11,33]; fl=[19,33]; } else if(pose==='walk2'){ bl=[14,33]; fl=[16,33]; }
+    P(bl[0],bl[1],3,8,b.dark); P(fl[0],fl[1],3,8,b.color); P(bl[0]-1,41,5,2,'#1a1530'); P(fl[0],41,5,2,'#1a1530');
+    P(12,19,9,14,b.color); P(12,19,2,14,b.dark); P(15,23,3,3,'#f4f1ff'); P(12,30,9,2,'#1a1530');
+    P(11,20,2,9,b.dark); P(20,20,2,9,b.color); P(20,28,2,2,b.skin);
+    P(13,10,7,8,b.skin); P(19,12,1,4,b.skin);
+    if(id==='harlan'){ P(12,7,8,4,b.hair); P(11,8,2,6,b.hair); P(13,11,6,1,b.hair); P(13,6,2,1,b.hair); P(17,6,2,1,b.hair); }
+    else if(id==='diksat'){ P(12,8,8,3,b.hair); P(12,10,1,3,b.hair); }
+    else { P(13,8,6,2,b.hair); P(12,9,2,3,b.hair); P(14,8,1,1,'#a9acb6'); P(14,17,4,1,'#9a9aa2'); }
+    P(16,13,4,1,b.glass); P(16,15,4,1,b.glass); P(16,14,1,1,b.glass); P(19,14,1,1,b.glass); P(18,14,1,1,'#1a1530');
+    if(id==='diksat') P(16,16,4,1,'#f4f1ff'); else P(17,16,2,1,'#7a4a3a');
+    return c; });
+}
+function makeMastodon(){
+  const c=mk(56,42), q=c.getContext('2d'), P=pen(q), FUR='#7a4a2a', FD='#5a321c', IV='#efe6c8';
+  P(14,7,34,21,FUR); P(18,4,26,4,FUR); P(22,2,14,3,FUR); P(16,6,30,2,'#8c5a34');
+  for(let x=14;x<48;x+=2) P(x,27,1,3+((x*7)%3),FD);
+  P(4,7,14,15,FUR); P(6,4,10,4,FUR); P(8,3,6,2,FUR); P(9,10,2,1,'#1a1010'); P(13,9,4,8,FD);
+  P(3,17,4,12,FUR); P(2,27,4,4,FUR); P(4,31,3,2,FD);
+  P(6,20,3,2,IV); P(3,22,4,2,IV); P(1,20,3,2,IV); P(1,18,2,2,IV);
+  P(16,26,7,12,FD); P(26,26,7,12,FUR); P(36,26,7,12,FD); P(44,26,6,12,FUR); P(16,37,7,2,'#3a2410'); P(26,37,7,2,'#3a2410'); P(36,37,7,2,'#3a2410'); P(44,37,6,2,'#3a2410');
+  P(48,10,3,8,FD); return c;
+}
+const MAST = makeMastodon();
+
+/* ---------- monster baru (lebih seram) ---------- */
+const MC = { K:'#0c0616', B:'#2a1242', D:'#170929', L:'#4b2373', SP:'#6e2fa0', E:'#ff2a2a', EG:'#ffd2a0', T:'#efe4c8', TD:'#b8ab8a', M:'#4a0a18', MD:'#22030b', SL:'#a8f26a' };
+function makeBeast(mood, f){ // badan penuh, menghadap kanan, 66x62
+  return cached('beast|' + mood + '|' + f, () => {
+    const c = mk(66, 62), P = pen(c.getContext('2d')), C = MC;
+    // ekor
+    P(0,20,4,6,C.D); P(2,24,8,5,C.D); P(1,18,2,3,C.SP);
+    // badan bungkuk
+    P(8,18,36,26,C.B); P(11,13,30,6,C.B); P(17,9,18,5,C.B); P(8,36,36,8,C.D); P(14,15,20,2,C.L); P(10,20,2,14,C.L);
+    // duri punggung
+    [[13,8,3,6],[19,4,3,7],[25,2,4,8],[31,4,3,6],[36,8,3,5]].forEach(s => { P(s[0],s[1],s[2],s[3],C.SP); P(s[0]+1,s[1]-2,1,2,C.SP); });
+    // lengan belakang
+    const a = f ? 2 : 0;
+    P(14,30+a,6,12,C.D); P(14,42+a,2,3,C.TD); P(17,42+a,2,3,C.TD);
+    // kaki
+    const L1 = f ? [10,44] : [16,44], L2 = f ? [30,44] : [26,44];
+    P(L1[0],L1[1],8,12,C.D); P(L1[0]-2,56,12,3,C.K); P(L1[0]+8,57,2,2,C.TD);
+    P(L2[0],L2[1],9,11,C.B); P(L2[0]-1,55,13,3,C.K); P(L2[0]+11,56,3,2,C.T); P(L2[0]+11,58,2,1,C.T);
+    // kepala menjorok ke depan
+    P(38,12,20,20,C.B); P(54,15,8,13,C.B); P(40,11,16,4,C.D); P(39,24,4,8,C.D);
+    // tanduk
+    P(41,5,3,7,C.T); P(39,3,3,4,C.T); P(38,1,2,3,C.TD); P(50,6,3,6,C.T); P(52,4,2,3,C.TD);
+    if (mood === 'shy'){
+      P(46,14,9,8,'#fff'); P(49,16,5,5,'#2a0a1a'); P(50,16,2,2,'#fff'); P(53,22,2,4,'#9be7ff');
+      P(42,22,5,2,'#ff5c8a'); P(49,27,7,1,C.M); P(51,28,2,2,C.T);
+      P(41,26,4,6,C.B); P(45,30,8,4,C.B); P(52,29,2,2,C.T); P(52,32,2,2,C.T);       // tangan malu di dagu
+    } else {
+      P(46,15,8,4,'#200008'); P(47,16,6,2,C.E); P(50,15,1,4,C.EG);                // mata menyala
+      P(44,14,10,1,'rgba(255,40,40,.45)'); P(44,19,10,1,'rgba(255,40,40,.35)');
+      const open = mood === 'roar' ? 6 : 3;
+      P(43,24,19,open + 4,C.M); P(46,25,14,open + 2,C.MD);
+      for (let x = 44; x < 62; x += 3) P(x,24,2,3,C.T);                            // gigi atas
+      for (let x = 45; x < 62; x += 3) P(x,25 + open + 1,2,3,C.T);                 // gigi bawah
+      P(42,28 + open,20,4,C.B); P(42,31 + open,18,2,C.D);                          // rahang bawah
+      P(53,32 + open,1,3 + f * 2,C.SL); P(47,32 + open,1,2 + (1 - f) * 2,C.SL);   // air liur
+      // lengan depan mencakar
+      P(36,28,7,7,C.B); P(42,32 - a,14,5,C.B); P(44,32 - a,10,1,C.L);
+      P(56,31 - a,4,1,C.T); P(56,33 - a,5,1,C.T); P(56,35 - a,4,1,C.T);
+    }
+    return c;
+  });
+}
+function makeFace(mood, f){ // wajah dekat, 48x58
+  return cached('face|' + mood + '|' + f, () => {
+    const c = mk(48, 58), P = pen(c.getContext('2d')), C = MC;
+    P(0,48,48,10,C.B); P(0,48,48,2,C.D); [[2,44],[10,42],[36,42],[43,44]].forEach(s => { P(s[0],s[1],3,6,C.SP); });
+    P(6,10,36,40,C.B); P(3,17,42,26,C.B); P(10,6,28,6,C.B); P(9,8,30,2,C.L); P(4,18,2,20,C.L);
+    P(6,40,36,8,C.D);
+    P(6,2,3,9,C.T); P(4,0,3,4,C.TD); P(39,2,3,9,C.T); P(41,0,3,4,C.TD);
+    P(16,2,3,5,C.SP); P(22,0,4,7,C.SP); P(29,2,3,5,C.SP);
+    if (mood === 'shy'){
+      P(8,17,13,12,'#fff'); P(27,17,13,12,'#fff');
+      P(11,20,8,8,'#2a0a1a'); P(30,20,8,8,'#2a0a1a'); P(12,21,3,3,'#fff'); P(31,21,3,3,'#fff'); P(16,25,1,1,'#fff'); P(35,25,1,1,'#fff');
+      P(8,15,8,2,C.D); P(32,15,8,2,C.D); P(10,14,4,1,C.D); P(34,14,4,1,C.D);
+      P(5,31,7,3,'#ff5c8a'); P(36,31,7,3,'#ff5c8a');
+      P(9,29 + f,2,5,'#9be7ff'); P(37,29 + (1 - f),2,4,'#9be7ff');
+      P(18,37,4,1,C.M); P(22,38,4,1,C.M); P(26,37,4,1,C.M); P(21,38,2,2,C.T);
+      P(10,44,12,6,C.B); P(26,44,12,6,C.B); P(12,42,2,3,C.T); P(16,42,2,3,C.T); P(30,42,2,3,C.T); P(34,42,2,3,C.T); // jari meremas
+    } else {
+      P(8,17,6,2,C.D); P(12,18,6,2,C.D); P(16,19,5,2,C.D); P(34,17,6,2,C.D); P(30,18,6,2,C.D); P(27,19,5,2,C.D);
+      P(9,21,11,6,'#200008'); P(28,21,11,6,'#200008');
+      P(10,22,9,4,C.E); P(29,22,9,4,C.E); P(14,21,1,6,C.EG); P(33,21,1,6,C.EG);
+      P(8,20,13,1,'rgba(255,40,40,.4)'); P(27,20,13,1,'rgba(255,40,40,.4)');
+      P(21,29,2,2,C.K); P(25,29,2,2,C.K);
+      const big = mood === 'roar';
+      const top = big ? 31 : 33, h = big ? 19 : 9;
+      P(6,top,36,h,C.M); P(12,top + 3,24,h - 4,C.MD);
+      if (big){ P(22,top + 3,4,4,'#7a1020'); P(18,top + 12,12,4,'#7a1020'); }
+      for (let i = 0; i < 9; i++) P(7 + i * 4, top, 3, (big ? 5 : 3) + (i % 2), C.T);
+      for (let i = 0; i < 8; i++) P(9 + i * 4, top + h - (big ? 5 : 3) - (i % 2), 3, (big ? 5 : 3) + (i % 2), C.T);
+      P(13,top + h,1,3 + f * 3,C.SL); P(33,top + h,1,2 + (1 - f) * 4,C.SL); P(24,top + h,1,1 + f * 2,C.SL);
+    }
+    return c;
+  });
+}
+/* ---------- pesawat ---------- */
+function ship(x, y, s, lift, now){
+  const r = (a, c, w, h, col) => R(x + a * s, y + c * s, w * s, h * s, col);
+  if (lift > 0){ const fl = 6 + (Math.floor(now / 60) % 3) * 3; r(18, 2, 10, fl, "#ffc23d"); r(20, 2, 6, fl + 4, "#ff8a3c"); }
+  r(8, -16, 6, 16, "#d8433f"); r(32, -16, 6, 16, "#d8433f");
+  r(14, -44, 18, 44, "#cfd6e6"); r(28, -44, 4, 44, "#9aa3bd");
+  r(16, -48, 14, 4, "#d8433f"); r(18, -52, 10, 4, "#d8433f"); r(21, -55, 4, 3, "#d8433f");
+  r(19, -38, 8, 8, "#14162b"); r(20, -37, 6, 6, "#31e7f7"); r(21, -36, 2, 2, "#fff");
+  if (lift <= 0){ r(17, -25, 11, 22, "#14162b"); r(18, -24, 9, 21, "#ffe9a8"); for (let k = 0; k < 8; k++) r(16 - k * 2, -4 + Math.floor(k / 2), 4, 1, "#9aa3bd"); }
+  else r(17, -25, 11, 22, "#9aa3bd");
+  r(14, -3, 18, 3, "#5b6296");
+}
+/* ---------- Profesor (warna dari game Profesor Patah Hati) ---------- */
+function professor(x, y, s, o){
+  const r = (a, b, w, h, c) => R(x + a * s, y + b * s, w * s, h * s, c);
+  r(-2, 23, 26, 40, "#e9e7f2"); r(-2, 23, 3, 40, "#b8b4cc"); r(21, 23, 3, 40, "#b8b4cc"); r(8, 21, 6, 10, "#3b8bd0"); r(10, 22, 2, 12, "#d0304a");
+  r(6, 22, 2, 14, "#cfcbe0"); r(14, 22, 2, 14, "#cfcbe0"); r(2, 34, 5, 1, "#b8b4cc"); r(3, 32, 3, 3, "#2f5d9a");
+  r(1, 17, 20, 7, "#e9e7f2"); r(1, 17, 2, 7, "#b8b4cc"); r(8, 17, 6, 4, "#3b8bd0"); r(10, 18, 2, 6, "#d0304a");
+  r(4, 1, 14, 15, "#e2b48a"); r(17, 2, 1, 13, "#c08c66"); r(1, 3, 4, 9, "#f2f0ff"); r(17, 3, 4, 9, "#f2f0ff"); r(2, 10, 2, 3, "#c9c6dd"); r(5, 0, 12, 2, "#f2f0ff");
+  if (o.panic){ r(5, 4, 5, 1, "#f2f0ff"); r(12, 4, 5, 1, "#f2f0ff"); }
+  r(5, 6, 5, 4, "#1a1530"); r(12, 6, 5, 4, "#1a1530"); r(6, 7, 3, 2, "#bfe8ff"); r(13, 7, 3, 2, "#bfe8ff"); r(10, 7, 2, 1, "#1a1530");
+  if (o.blink){ r(6, 7, 3, 2, "#1a1530"); r(13, 7, 3, 2, "#1a1530"); }
+  r(10, 9, 2, 3, "#c08c66");
+  const open = o.talk;
+  if (open > 0) r(8, 13, 6, 1 + open, "#3a1010"); else if (o.smile){ r(8, 13, 6, 1, "#7a3a2a"); r(7, 12, 1, 1, "#7a3a2a"); r(14, 12, 1, 1, "#7a3a2a"); }
+  else r(9, 14, 4, 1, "#c08c66");
+  r(6, 12, 10, 1, "#f2f0ff"); r(5, 12, 2, 2, "#f2f0ff"); r(15, 12, 2, 2, "#f2f0ff");
+  if (o.panic){ r(19, 4 + o.sw, 1, 2, "#9be7ff"); r(2, 6 + ((o.sw + 2) % 4), 1, 2, "#9be7ff"); }
+  if (o.point){ r(18, 30, 5, 4, "#e9e7f2"); r(21, 26, 3, 5, "#e2b48a"); r(22, 23, 1, 3, "#e2b48a"); }
+}
+function drawAvatar(){
+  const c = $("avatar"), save = G; G = c.getContext("2d"); G.fillStyle = "#16324a"; G.fillRect(0, 0, 26, 26);
+  professor(2, 3, 1, { talk: 0, smile: true }); G = save;
+}
+
+/* ---------- latar zaman purba ---------- */
+function sky(t){
+  const d1 = clamp((t - 8) / 20), d2 = clamp((t - 26) / 12);
+  return { d1, d2,
+    top: mixA(mixA([70, 180, 232], [91, 63, 140], d1), [13, 15, 43], d2),
+    hor: mixA(mixA([184, 236, 246], [242, 154, 92], d1), [43, 42, 94], d2) };
+}
+function prehistoric(t, cam, SW, SH, GY, now){
+  const k = sky(t), { d1, d2 } = k;
+  for (let y = 0; y < GY; y += 4) R(0, y, SW, 4, rgb(mixA(k.top, k.hor, y / GY)));
+  if (d2 > 0) for (let i = 0; i < 40; i++){ if (hash(i * 3 + Math.floor(now / 400)) > 0.3) R(hash(i) * SW, hash(i + 50) * GY * 0.7, 1, 1, "rgba(255,255,255," + d2 + ")"); }
+  R(SW * 0.72, GY * 0.18 + d1 * GY * 0.62, 12, 12, rgb(mixA([255, 240, 160], [255, 150, 80], d1)));
+  if (d2 > 0){ const my = GY * 0.55 - d2 * GY * 0.4; R(SW * 0.2, my, 12, 12, "#f1ead8"); R(SW * 0.2 - 2, my + 2, 16, 8, "#f1ead8"); R(SW * 0.2 + 4, my + 3, 3, 3, "#cfc8b4"); }
+  const far = rgb(mixA(mixA([122, 170, 196], [120, 84, 130], d1), [30, 32, 74], d2)), mid = rgb(mixA(mixA([64, 138, 84], [70, 84, 80], d1), [22, 40, 58], d2));
+  for (let x = 0; x < SW; x++){
+    const wx = x + cam * 0.12; let h = 22 + 10 * Math.sin(wx * 0.045) + 5 * Math.sin(wx * 0.11 + 1);
+    const vx = ((wx + 60) % 260) - 130; if (Math.abs(vx) < 26) h = Math.max(h, 50 - Math.abs(vx) * 1.2 - (Math.abs(vx) < 4 ? 3 : 0));
+    R(x, GY - h, 1, h, far);
+    if (Math.abs(vx) < 3 && d1 > 0.3) R(x, GY - h - 3 - hash(Math.floor(now / 200) + x) * 4, 1, 2, "rgba(255,120,60,.6)");
+    const wm = x + cam * 0.35, hm = 12 + 5 * Math.sin(wm * 0.07) + 3 * Math.sin(wm * 0.19); R(x, GY - hm, 1, hm, mid);
+  }
+  const tc = rgb(mixA(mixA([38, 96, 60], [44, 60, 62], d1), [14, 28, 44], d2)), tk = rgb(mixA(mixA([98, 70, 48], [70, 52, 50], d1), [26, 24, 40], d2));
+  const c5 = cam * 0.6, k0 = Math.floor(c5 / 64) - 1;
+  for (let i = k0; i < k0 + Math.ceil(SW / 64) + 3; i++){
+    const tx = i * 64 + hash(i) * 30 - c5, th = 50 + hash(i + 9) * 24; if (tx < -24 || tx > SW + 10) continue;
+    R(tx + 5, GY - th, 4, th, tk);
+    for (let j = 0; j < 5; j++){ R(tx - 6 + j * 2, GY - th - 2 + j * 3, 11, 3, tc); R(tx + 11 - j * 2, GY - th - 2 + j * 3, 11, 3, tc); }
+    R(tx + 1, GY - th - 5, 13, 4, tc);
+  }
+  return k;
+}
+function ground(t, cam, SW, SH, GY){
+  const { d1, d2 } = sky(t);
+  R(0, GY, SW, SH - GY, rgb(mixA(mixA([124, 92, 58], [96, 70, 62], d1), [34, 30, 52], d2)));
+  R(0, GY, SW, 3, rgb(mixA(mixA([98, 170, 70], [84, 120, 76], d1), [32, 62, 60], d2)));
+  const g0 = Math.floor(cam / 30) - 1;
+  for (let i = g0; i < g0 + Math.ceil(SW / 30) + 3; i++){ const gx = i * 30 + hash(i + 20) * 18 - cam, q = hash(i + 31);
+    if (q < 0.4) R(gx, GY + 8 + q * 30, 5, 2, "rgba(0,0,0,.22)"); else if (q < 0.7){ R(gx, GY - 2, 1, 2, "#7fd05a"); R(gx + 2, GY - 3, 1, 3, "#7fd05a"); } else R(gx, GY + 14, 6, 3, "rgba(255,255,255,.18)"); }
+}
+function runner(x, GY, i, phase, moving, lookBack){
+  const pose = moving ? ['walk1', 'stand', 'walk2', 'stand'][Math.floor(phase * 4) % 4] : 'stand';
+  let img = drawBand(ORDER[i], pose), ox = 11;
+  if (lookBack){ img = cached('flip|' + ORDER[i] + pose, () => flipped(drawBand(ORDER[i], pose))); ox = 21; }
+  const bob = moving ? (pose === 'stand' ? 0 : -1) : 0;
+  G.drawImage(img, Math.round(x - ox), Math.round(GY - 43 + bob));
+}
+function beast(x, GY, mood, phase, scale){
+  const f = Math.floor(phase * 3) % 2, img = makeBeast(mood, mood === 'shy' ? 0 : f);
+  const s = scale || 1.4, w = 66 * s, h = 62 * s;
+  G.drawImage(img, Math.round(x), Math.round(GY - h + 3 * s + (f ? -s : 0)), Math.round(w), Math.round(h));
+}
+function dust(x, GY, now, n){ for (let i = 0; i < n; i++){ const p = (now / 300 + hash(i)) % 1; R(x - p * 16 - i * 3, GY - 2 - p * 6, 2, 2, "rgba(230,210,170," + (0.6 - p * 0.6) + ")"); } }
+
+/* kamera adegan kejar-kejaran */
+const CAM = {
+  wide:    { z: 1, lead: 0.86, gap: 16, gy: 0.70 },
+  monster: { z: 2, lead: 1.62, snout: 0.80, gy: 0.80 },
+  diksat:  { z: 2, lead: 0.62, gap: 60, gy: 0.74 },
+  ship:    { z: 1, lead: 0.70, gap: 12, gy: 0.72, ship: true },
+  unggul:  { z: 2, lead: 1.05, gap: 4, gy: 0.74, look: 2 }
+};
+function chase(t, now, opt, w, h){
+  const c = CAM[opt.shot] || CAM.wide, z = c.z, SW = w / z, SH = h / z, GY = Math.round(SH * c.gy);
+  G.save(); G.scale(z, z);
+  const shake = opt.shot === "monster" ? Math.round(Math.sin(now / 40) * 1) : 0;
+  G.translate(shake, 0);
+  const cam = t * 46;
+  prehistoric(t, cam, SW + 2, SH, GY, now);
+  if (opt.shot === "wide"){ const mx = SW + 40 - (t - 7.3) * 22; G.drawImage(MAST, Math.round(mx), GY - 44 - 6); }
+  ground(t, cam, SW + 2, SH, GY);
+  if (c.ship){ const sx = SW - 18 - (t - 27.4) * 7; ship(sx, GY, 1, 0, now); if (Math.floor(now / 300) % 2) R(sx + 20, GY - 60, 6, 2, "#ffe9a8"); }
+  let lead = SW * c.lead; if (opt.shot === "diksat") lead = SW * 0.5 + 10;
+  const xs = [lead, lead - 16, lead - 32];
+  const snout = c.snout ? SW * c.snout : xs[2] - 10 - c.gap;
+  const mxs = snout - 87 + Math.sin(t * 2.1) * 3;
+  beast(mxs, GY, "chase", t * 1.8, 1.4);
+  for (let i = 2; i >= 0; i--){ runner(xs[i], GY, i, t * 2.6 + i * 0.3, true, c.look === i); dust(xs[i] - 8, GY, now + i * 90, 3); }
+  // garis kecepatan
+  for (let i = 0; i < 6; i++){ const y = hash(i + Math.floor(now / 120)) * GY * 0.9, x = ((now / 3 + i * 47) % (SW + 40)) - 20; R(SW - x, y, 10 + hash(i) * 10, 1, "rgba(255,255,255,.25)"); }
+  G.restore();
+  const k = sky(t); if (k.d2 > 0) R(0, 0, w, h, "rgba(8,10,40," + (k.d2 * 0.15) + ")");
+}
+
+/* ---------- panggilan video ---------- */
+let ENV = null;
+const envAt = s => { if (!ENV) return 0; const i = Math.floor(s * 30); return i >= 0 && i < ENV.length ? ENV[i] : 0; };
+function lab(now, warm){
+  for (let y = 0; y < H; y += 4) R(0, y, W, 4, rgb(mixA([18, 52, 70], [10, 22, 36], y / H)));
+  for (let x = 0; x < W; x += 12) R(x, 0, 1, H, "rgba(255,255,255,.04)");
+  // jendela bulat ke luar angkasa
+  const cx = W * 0.22, cy = H * 0.17, rr = 15;
+  for (let y = -rr; y <= rr; y++){ const hw = Math.round(Math.sqrt(rr * rr - y * y)); R(cx - hw - 2, cy + y, hw * 2 + 4, 1, "#5d6a85"); }
+  for (let y = -rr + 2; y <= rr - 2; y++){ const hw = Math.round(Math.sqrt((rr - 2) * (rr - 2) - y * y)); R(cx - hw, cy + y, hw * 2, 1, "#070a20"); }
+  for (let i = 0; i < 14; i++){ const a = hash(i) * 6.28, d = hash(i + 7) * (rr - 4); if (hash(i + Math.floor(now / 500)) > 0.25) R(cx + Math.cos(a) * d, cy + Math.sin(a) * d, 1, 1, "#fff"); }
+  R(cx + 3, cy - 5, 6, 6, "#ff3da5"); R(cx + 2, cy - 3, 8, 2, "#ffc23d");
+  // rak dan tabung
+  const sy = H * 0.3;
+  R(W * 0.55, sy, W * 0.45, 3, "#6b4a2e");
+  const cols = ["#31e7f7", "#ff3da5", "#ffc23d", "#7cfc9a"];
+  for (let i = 0; i < 4; i++){ const x = W * 0.58 + i * 11; R(x, sy - 10, 6, 10, "rgba(220,240,255,.35)"); R(x + 1, sy - 6, 4, 6, cols[i]); if (hash(i + Math.floor(now / 250)) > 0.6) R(x + 2, sy - 12 - hash(i + now) * 4, 1, 1, cols[i]); }
+  // panel lampu
+  for (let i = 0; i < 10; i++) R(W * 0.06 + i * 5, H * 0.35, 3, 2, hash(i + Math.floor(now / 300)) > 0.5 ? (i % 3 ? "#7cfc9a" : "#ff3b3b") : "#1d3340");
+  if (warm) R(0, 0, W, H, "rgba(255,190,120,.06)");
+}
+function glitch(now, amt){
+  for (let y = 0; y < H; y += 2) R(0, y, W, 1, "rgba(0,0,0,.16)");
+  const n = Math.floor(amt * 5);
+  for (let i = 0; i < n; i++){
+    const y = Math.floor(hash(i + Math.floor(now / 70)) * H), hh = 2 + Math.floor(hash(i * 3 + Math.floor(now / 70)) * 6), dx = Math.round((hash(i * 7 + Math.floor(now / 70)) - 0.5) * 10 * amt);
+    if (dx) G.drawImage(cv, 0, y, W, hh, dx, y, W, hh);
+  }
+  for (let i = 0; i < 40 * amt; i++) R(hash(i + now) * W, hash(i * 2 + now) * H, 1 + hash(i) * 4, 1, hash(i + 3) > 0.5 ? "rgba(255,255,255,.35)" : "rgba(0,0,0,.4)");
+}
+const PIP = mk(40, 60), PIPG = PIP.getContext("2d");
+function profScene(t, now, opt){
+  const warm = opt.mood === "warm", panic = opt.mood === "panic";
+  lab(now, warm);
+  const s = Math.max(3, Math.floor(W / (warm ? 20 : 23)));
+  const shx = panic ? Math.round(Math.sin(now / 37) * 2) : opt.mood === "urgent" ? Math.round(Math.sin(now / 53)) : 0;
+  const x = Math.round(W / 2 - 11 * s) + shx, y = Math.round(H * (warm ? 0.22 : 0.27));
+  let talk = 0;
+  const speaking = SUBS.some(x => x[2] === "PROFESOR" && t >= x[0] && t < x[1]);
+  if (CONFIG.mouth && speaking){ const e = envAt(t); talk = e > 0.55 ? 2 : e > 0.3 ? 1 : 0; }
+  const blink = (now % 3200) < 120;
+  professor(x, y, s, { panic, talk, smile: warm, blink, sw: Math.floor(now / 160) % 4, point: warm && opt.info !== "all" });
+  // gambar kecil: kamera tim yang sedang lari
+  if (!warm){
+    const save = G, pw = PIP.width, ph = PIP.height; G = PIPG; G.imageSmoothingEnabled = false;
+    chase(t, now, { shot: "wide" }, pw, ph); G = save;
+    const px = W - pw - 5, py = Math.round(H * 0.11);
+    R(px - 1, py - 1, pw + 2, ph + 2, "#fff"); G.drawImage(PIP, px, py);
+  }
+  if (!warm) glitch(now, panic ? 1 : 0.4);
+}
+
+/* ---------- adegan lain ---------- */
+function staticNoise(now, a){
+  R(0, 0, W, H, "#05060c");
+  for (let i = 0; i < 260 * a; i++){ const v = hash(i + now * 0.37); R(hash(i * 1.7 + now) * W, hash(i * 2.3 + now) * H, 1 + Math.floor(v * 3), 1, "rgba(255,255,255," + (0.15 + v * 0.5) + ")"); }
+}
+function closeUp(t, now, mood){
+  const roar = mood === "roar";
+  if (roar){
+    const p = 0.5 + 0.5 * Math.sin(now / 60);
+    R(0, 0, W, H, rgb([60 + p * 70, 4, 18]));
+    for (let i = 0; i < 18; i++){ const a = i / 18 * 6.283 + now / 900; for (let d = 30; d < H; d += 6) R(W / 2 + Math.cos(a) * d, H * 0.45 + Math.sin(a) * d, 2, 2, "rgba(0,0,0,.35)"); }
+  } else {
+    for (let y = 0; y < H; y += 4) R(0, y, W, 4, rgb(mixA([40, 18, 60], [14, 8, 30], y / H)));
+    for (let i = 0; i < 16; i++){ const tw = hash(i + Math.floor(now / 300)) > 0.5; if (tw) R(hash(i) * W, hash(i + 9) * H * 0.6, 1, 1, "#ff9ac6"); }
+  }
+  const f = Math.floor(now / (roar ? 90 : 400)) % 2, img = makeFace(mood, f);
+  const s = W / 44 * (roar ? 1.12 + 0.03 * Math.sin(now / 50) : 1), w = 48 * s, h = 58 * s;
+  const jx = roar ? (hash(Math.floor(now / 40)) - 0.5) * 6 : Math.sin(now / 500) * 1.5, jy = roar ? (hash(Math.floor(now / 40) + 3) - 0.5) * 6 : 0;
+  G.drawImage(img, Math.round(W / 2 - w / 2 + jx), Math.round(H - h + jy + (roar ? 0 : 4)), Math.round(w), Math.round(h));
+  if (roar && t - T0 < 0.4) R(0, 0, W, H, "rgba(255,255,255," + (1 - (t - T0) / 0.4) * 0.8 + ")");
+}
+function lho(t, now){
+  const SW = W, SH = H, GY = Math.round(SH * 0.74), cam = 33 * 46, hop = t > 37.65 && t < 38.15 ? Math.round(Math.sin((t - 37.65) / 0.5 * Math.PI) * 8) : 0;
+  prehistoric(t, cam, SW, SH, GY, now); ground(t, cam, SW, SH, GY);
+  ship(SW * 0.68, GY, 1, 0, now);
+  const xs = [SW * 0.72, SW * 0.58, SW * 0.44];
+  for (let i = 2; i >= 0; i--) runner(xs[i], GY - hop, i, 0, false, true);
+  beast(-6, GY, "shy", 0, 0.95);
+  if (t > 37.2){ R(xs[1] - 4, GY - 62, 6, 8, "#fff"); R(xs[1] - 2, GY - 60, 2, 3, "#14162b"); R(xs[1], GY - 57, 0, 0, "#14162b"); R(xs[1] - 2, GY - 55, 2, 2, "#14162b"); }
+  R(0, 0, W, H, "rgba(8,10,40,.15)");
+}
+function launch(t, now){
+  const p = clamp((t - LAUNCH) / 1.8);
+  for (let y = 0; y < H; y += 4) R(0, y, W, 4, rgb(mixA([10, 12, 40], [40, 36, 90], y / H)));
+  for (let i = 0; i < 60; i++) if (hash(i * 3 + Math.floor(now / 300)) > 0.2) R(hash(i) * W, hash(i + 40) * H * 0.8, 1, 1, "#fff");
+  const GY = Math.round(H * 0.86); R(0, GY, W, H - GY, "#221e34"); R(0, GY, W, 2, "#2c4a44");
+  const s = 2, lift = p * p * H * 0.5, sx = Math.round(W / 2 - 23 * s), sy = GY - lift;
+  ship(sx, sy, s, 1, now);
+  // monster ikut menumpang di atas pesawat, melambai
+  const img = makeBeast("shy", 0);
+  G.drawImage(img, Math.round(W / 2 - 22), Math.round(sy - 55 * s - 34), 44, 41);
+  if (Math.floor(now / 200) % 2) R(W / 2 + 16, sy - 55 * s - 30, 3, 4, "#2a1242");
+  // asap
+  for (let i = 0; i < 16; i++){ const a = hash(i), d = (now / 6 + i * 13) % 40; R(W / 2 + (a - 0.5) * d * 2.2, GY - 4 - hash(i + 5) * 6, 5, 4, "rgba(220,220,240," + (0.5 - d / 80) + ")"); }
+}
+
+/* ---------- teks di atas layar ---------- */
+let lastKey = {};
+function setHTML(id, html){ if (lastKey[id] !== html){ lastKey[id] = html; $(id).innerHTML = html; } }
+function show(id, on, disp){ const el = $(id), v = on ? (disp || "block") : "none"; if (el.style.display !== v) el.style.display = v; }
+const WHO = { PROFESOR: "var(--gr)", HARLAN: "var(--pk)", DIKSAT: "var(--cy)", UNGGUL: "var(--yl)", MONSTER: "#c58cff", SEMUA: "#fff" };
+function overlays(t, shot){
+  const type = shot[1], opt = shot[2] || {}, isProf = type === "prof";
+  show("callbar", isProf); show("callbtns", isProf, "flex");
+  if (isProf){ const s = Math.max(0, Math.floor(t - SHOTS[1][0])); setHTML("timer", "00:" + String(s).padStart(2, "0")); }
+  let info = "";
+  if (opt.info === "when" && t > opt.infoAt) info = '<div class="k">' + CONFIG.presenter + '</div><div class="t">' + CONFIG.eventTitle + '</div><div class="w">' + CONFIG.whenBig + '</div>';
+  if (opt.info === "where" && t > opt.infoAt) info = '<div class="v">' + CONFIG.venue.toUpperCase() + '</div><div class="a">' + CONFIG.address + '</div>';
+  if (opt.info === "all") info = '<div class="k">KAMU DIUNDANG!</div><div class="t">' + CONFIG.eventTitle + '</div><div class="w">' + CONFIG.whenBig + '</div><div class="v">' + CONFIG.venue.toUpperCase() + '</div><div class="a">' + CONFIG.address + '</div>';
+  setHTML("info", info); show("info", !!info, "flex");
+  let sub = "";
+  if (CONFIG.subtitles && !info && type !== "launch") for (const s of SUBS) if (t >= s[0] && t < s[1]){ sub = '<span><b style="color:' + WHO[s[2]] + '">' + s[2] + '</b>' + s[3] + '</span>'; break; }
+  setHTML("sub", sub);
+  show("big", type === "launch" && t > shot[0] + 0.1);
+  let mid = "";
+  if (type === "connect") mid = "MENGHUBUNGKAN…";
+  if (type === "hangup") mid = t > shot[0] + 0.4 ? "PANGGILAN BERAKHIR" : "";
+  setHTML("mid", mid); show("mid", !!mid);
+}
+
+/* ---------- penggambar utama ---------- */
+let LAUNCH = 53.25, T0 = 32.1;
+function shotAt(t){ let s = SHOTS[0]; for (const x of SHOTS) if (t >= x[0]) s = x; return s; }
+function draw(t){
+  const now = t * 1000, shot = shotAt(t), type = shot[1], opt = shot[2] || {};
+  G.setTransform(1, 0, 0, 1, 0, 0);
+  if (type === "connect") staticNoise(now, 1 - clamp((t - 1.5) / 0.8) * 0.6);
+  else if (type === "prof") profScene(t, now, opt);
+  else if (type === "chase") chase(t, now, opt, W, H);
+  else if (type === "roar"){ T0 = shot[0]; closeUp(t, now, "roar"); }
+  else if (type === "freeze"){ R(0, 0, W, H, "#000"); }
+  else if (type === "shy") closeUp(t, now, "shy");
+  else if (type === "lho") lho(t, now);
+  else if (type === "launch"){ LAUNCH = shot[0]; launch(t, now); }
+  else if (type === "hangup"){ launch(shot[0], now); staticNoise(now, clamp((t - shot[0]) / 0.6)); }
+  // kedip singkat di tiap potongan
+  const cutAge = t - shot[0];
+  if (cutAge < 0.06 && shot[0] > 0) R(0, 0, W, H, "rgba(255,255,255,.35)");
+  overlays(t, shot);
+}
+
+/* ---------- audio dan alur ---------- */
+let ctx = null, buf = null, raw = null, src = null, t0 = 0, running = false, T = 0, ended = false;
+function b64buf(b){ const bin = atob(b), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u.buffer; }
+async function load(){
+  if (window.EMBED){ raw = b64buf(window.EMBED.audio); $("flyerImg").src = window.EMBED.flyer; window.EMBED = null; }
+  else { const r = await fetch(CONFIG.audioFile); if (!r.ok) throw new Error(CONFIG.audioFile); raw = await r.arrayBuffer(); $("flyerImg").src = CONFIG.flyerFile; }
+  $("answer").disabled = false; $("ansTxt").textContent = "ANGKAT";
+}
+function silentLoop(){ // supaya suara tetap keluar di iPhone saat mode senyap
+  try{
+    if (navigator.audioSession) navigator.audioSession.type = "playback";
+    const n = 4410, b = new Uint8Array(44 + n * 2), v = new DataView(b.buffer), w = (o, s) => { for (let i = 0; i < s.length; i++) b[o + i] = s.charCodeAt(i); };
+    w(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); w(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, 44100, true); v.setUint32(28, 88200, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, "data"); v.setUint32(40, n * 2, true);
+    let s = ""; for (let i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
+    const a = new Audio("data:audio/wav;base64," + btoa(s)); a.loop = true; a.setAttribute("playsinline", ""); const pr = a.play(); if (pr && pr.catch) pr.catch(() => {});
+  }catch(e){}
+}
+function decode(b){ return new Promise((ok, no) => { const p = ctx.decodeAudioData(b, ok, no); if (p && p.catch) p.catch(no); }); }
+function envelope(ch, sr){
+  const hop = Math.floor(sr / 30), n = Math.floor(ch.length / hop), e = new Float32Array(n); let mx = 1e-6;
+  for (let i = 0; i < n; i++){ let s = 0; const o = i * hop; for (let k = 0; k < hop; k += 4){ const v = ch[o + k]; s += v * v; } e[i] = Math.sqrt(s / (hop / 4)); if (e[i] > mx) mx = e[i]; }
+  for (let i = 0; i < n; i++) e[i] = Math.min(1, e[i] / (mx * 0.6));
+  return e;
+}
+async function answer(){
+  $("answer").disabled = true; $("ansTxt").textContent = "…";
+  try{
+    if (!ctx){ const AC = window.AudioContext || window.webkitAudioContext; ctx = new AC(); }
+    silentLoop();
+    if (ctx.state !== "running") { try{ await ctx.resume(); }catch(e){} }
+    if (!buf){ buf = await decode(raw.slice(0)); ENV = envelope(buf.getChannelData(0), buf.sampleRate); }
+    play(START);
+  }catch(e){ $("err").textContent = "Suara tidak bisa diputar di browser ini (" + e.message + ")."; $("answer").disabled = false; $("ansTxt").textContent = "ANGKAT"; }
+}
+function play(from){
+  $("ring").classList.add("hidden"); $("flyer").classList.add("hidden");
+  if (src){ try{ src.onended = null; src.stop(); }catch(e){} }
+  src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination);
+  src.onended = () => { if (running) finish(); };
+  t0 = ctx.currentTime + 0.05 - from; src.start(ctx.currentTime + 0.05, from);
+  running = true; ended = false; $("skip").style.display = "none";
+  requestAnimationFrame(loop);
+}
+function finish(){
+  running = false; if (src){ try{ src.onended = null; src.stop(); }catch(e){} src = null; }
+  show("sub", false); show("info", false); show("big", false);
+  setTimeout(() => { $("flyer").classList.remove("hidden"); $("flyer").scrollTop = 0; $("sub").style.display = ""; }, 500);
+}
+function loop(){
+  if (!running) return;
+  T = ctx.currentTime - t0;
+  if (T > 3 && $("skip").style.display !== "block") $("skip").style.display = "block";
+  draw(Math.max(0, T));
+  if (DEBUG) $("dbg").textContent = T.toFixed(2) + " · " + shotAt(T)[1];
+  requestAnimationFrame(loop);
+}
+document.addEventListener("visibilitychange", () => { if (!ctx || !running) return; if (document.hidden) ctx.suspend(); else ctx.resume(); });
+
+$("answer").onclick = answer;
+$("decline").onclick = () => { const r = $("ring"); r.classList.remove("shake"); void r.offsetWidth; r.classList.add("shake"); $("hint").textContent = "Tidak bisa ditolak. Monsternya sudah dekat! 👾"; };
+$("skip").onclick = finish;
+$("bAgain").onclick = () => { if (ctx && buf) play(0); };
+
+function fillLinks(){
+  const loc = CONFIG.venue + ", " + CONFIG.address, url = CONFIG.shareUrl || location.href.split("#")[0];
+  $("bCal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(CONFIG.eventTitle) + "&dates=" + CONFIG.calStartUTC + "/" + CONFIG.calEndUTC + "&location=" + encodeURIComponent(loc) + "&details=" + encodeURIComponent(CONFIG.presenter + " — " + CONFIG.eventTitle + "\n" + url);
+  $("bMap").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.mapsQuery);
+  $("bWa").href = "https://wa.me/?text=" + encodeURIComponent("Ada panggilan video dari Profesor buat kamu 📞 " + CONFIG.eventTitle + ", " + CONFIG.whenText + " di " + CONFIG.venue + ", " + CONFIG.address + ". Angkat di sini: " + url);
+  $("credit").innerHTML = CONFIG.credits; $("rKick").textContent = CONFIG.presenter;
+}
+
+const QS = new URLSearchParams(location.search), DEBUG = QS.has("debug"), START = parseFloat(QS.get("t")) || 0;
+if (DEBUG) $("dbg").style.display = "block";
+fit(); drawAvatar(); fillLinks(); draw(0);
+load().catch(e => { $("err").textContent = "File audio tidak ditemukan (" + e.message + "). Pastikan " + CONFIG.audioFile + " ada di folder yang sama."; $("ansTxt").textContent = "GAGAL"; });
+window.RG = { draw: t => { T = t; draw(t); }, CONFIG, SHOTS, SUBS, finish, showFilm: () => { $("ring").classList.add("hidden"); } };
+</script>
+</body>
+</html>
